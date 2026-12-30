@@ -4,7 +4,7 @@
 
 **[打开中文交互示例](https://stooooooop.github.io/turnperch/?lang=zh)** · [安装桌面版](#安装桌面版) · [English](README.md) · [下载页][release]
 
-[![TurnPerch 封面](docs/assets/cover.jpg)](https://stooooooop.github.io/turnperch/?lang=zh)
+<a href="https://stooooooop.github.io/turnperch/?lang=zh"><img src="docs/assets/cover.jpg" width="49%" alt="TurnPerch 封面"></a> <a href="https://stooooooop.github.io/turnperch/?lang=zh"><img src="docs/assets/demo.svg" width="49%" alt="依次确认两条更新，跟踪项目从四个变为三个"></a>
 
 ### 30 秒试用
 

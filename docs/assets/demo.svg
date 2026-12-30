@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+  <title id="title">TurnPerch sample · Review two updates</title>
+  <desc id="desc">Five sessions across four projects. After reviewing Papertrail and Atlas, three projects remain. Atlas still has a running session.</desc>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes show { 0% {opacity:1} 33.333333%,100% {opacity:0} }
+      .f0,.f1,.f2 {animation:show 12s step-end infinite}
+      .f1 {animation-delay:-8s}
+      .f2 {animation-delay:-4s}
+    }
+  </style>
+  <rect width="760" height="380" rx="26" fill="#073e3d"/>
+  <g transform="translate(18 9) scale(.8)"><rect width="100" height="100" rx="23" fill="#073e3d"/>
+ <path d="M15 74H85" stroke="#82ddbc" stroke-width="5" stroke-linecap="round"/>
+ <path d="M37 68L14 69 37 46Q42 22 60 22Q78 22 78 42Q78 68 51 68Z" fill="#f4fff8"/>
+ <path d="M28 59L46 42Q54 37 67 46Q57 63 28 59Z" fill="#20ac8c"/>
+ <circle cx="66" cy="35" r="4" fill="#073e3d"/><path d="M77 37L89 43 77 46Z" fill="#ffba56"/>
+ <circle cx="24" cy="27" r="8" fill="#ffba56"/></g>
+  <text x="108" y="59" font-size="35" fill="#f2fff8" font-weight="700">TurnPerch</text>
+  <text x="565" y="56" text-anchor="end" font-size="23" fill="#abe5d3" font-weight="700" letter-spacing="2">DEMO</text>
+  <path d="M198 110v107 M380 110v107 M562 110v107" stroke="#366a62" stroke-width="2"/>
+  <g text-anchor="middle" font-size="27"><text y="213" x="107" fill="#c0e8dc">Projects</text><text y="213" x="289" fill="#c0e8dc">Sessions</text><text y="213" x="471" fill="#c0e8dc">Running</text><text y="213" x="653" fill="#ffe0ab">To review</text></g>
+  <rect x="20" y="248" width="720" height="112" rx="18" fill="#eff9ef"/>
+  <g class="f0" opacity="1">
+    <rect x="593" y="43" width="39" height="9" rx="4.5" fill="#ffbe5e"/><rect x="641" y="43" width="39" height="9" rx="4.5" fill="#397068"/><rect x="689" y="43" width="39" height="9" rx="4.5" fill="#397068"/>
+    <g transform="translate(0 169)" font-size="78" font-weight="700" text-anchor="middle"><text x="107" fill="#f2fff8">4</text><text x="289" fill="#f2fff8">5</text><text x="471" fill="#f2fff8">2</text><text x="653" fill="#ffca76">2</text></g>
+    <circle cx="73" cy="304" r="34" fill="#ffca76"/>
+    <g fill="none" stroke="#083e3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M52 288h42v29H75l-10 9v-9H52Z M62 298h22 M62 307h14"/></g>
+    <text x="126" y="297" fill="#073e3d" font-size="31" font-weight="700">Two updates to review</text>
+    <text x="126" y="334" fill="#305e56" font-size="26">Papertrail’s turn ended. Atlas needs input.</text>
+  </g>
+  <g class="f1" opacity="0">
+    <rect x="593" y="43" width="39" height="9" rx="4.5" fill="#397068"/><rect x="641" y="43" width="39" height="9" rx="4.5" fill="#ffbe5e"/><rect x="689" y="43" width="39" height="9" rx="4.5" fill="#397068"/>
+    <g transform="translate(0 169)" font-size="78" font-weight="700" text-anchor="middle"><text x="107" fill="#f2fff8">3</text><text x="289" fill="#f2fff8">4</text><text x="471" fill="#f2fff8">2</text><text x="653" fill="#ffca76">1</text></g>
+    <circle cx="73" cy="304" r="34" fill="#9fe6c8"/>
+    <g fill="none" stroke="#083e3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M56 304l12 12 22-25"/></g>
+    <text x="126" y="297" fill="#073e3d" font-size="31" font-weight="700">Papertrail marked reviewed</text>
+    <text x="126" y="334" fill="#305e56" font-size="26">The Atlas question is still waiting.</text>
+  </g>
+  <g class="f2" opacity="0">
+    <rect x="593" y="43" width="39" height="9" rx="4.5" fill="#397068"/><rect x="641" y="43" width="39" height="9" rx="4.5" fill="#397068"/><rect x="689" y="43" width="39" height="9" rx="4.5" fill="#ffbe5e"/>
+    <g transform="translate(0 169)" font-size="78" font-weight="700" text-anchor="middle"><text x="107" fill="#f2fff8">3</text><text x="289" fill="#f2fff8">3</text><text x="471" fill="#f2fff8">2</text><text x="653" fill="#ffca76">0</text></g>
+    <circle cx="73" cy="304" r="34" fill="#9fe6c8"/>
+    <g fill="none" stroke="#083e3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M56 304l12 12 22-25"/></g>
+    <text x="126" y="297" fill="#073e3d" font-size="31" font-weight="700">Atlas marked reviewed</text>
+    <text x="126" y="334" fill="#305e56" font-size="26">Its other session is still running.</text>
+  </g>
+</svg>

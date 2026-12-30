@@ -13,7 +13,7 @@ jobs:
     uses: ./.github/workflows/windows.yml
   mac:
     name: Build and check macOS arm64
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
@@ -56,6 +56,8 @@ jobs:
           package-manager-cache: false
       - run: npm test
       - run: npm run demo
+      - name: Check that the README demo matches the engine
+        run: node tools/preview.cjs && git diff --exit-code -- docs/assets/demo.svg
       - name: Check a clean browser copy in Chrome
         run: |
           mkdir dist
@@ -92,6 +94,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v$(node -p 'require("./package.json").version')"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists. No assets changed."
+            exit 0
+          fi
           cd packages
           for file in TurnPerch-macOS-arm64.zip TurnPerch-windows-x64.zip TurnPerch-demo.zip TurnPerch.png TurnPerch-mobile.png; do
             test -s "$file"

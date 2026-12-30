@@ -4,7 +4,7 @@ Working on several projects at once? See which Codex and Claude Code sessions ar
 
 **[Try the interactive sample](https://stooooooop.github.io/turnperch/?lang=en)** · [Install](#install) · [简体中文](README.zh-CN.md) · [Release notes](RELEASE.md)
 
-[![TurnPerch — Keep track of your agents](docs/assets/cover.jpg)](https://stooooooop.github.io/turnperch/?lang=en)
+<a href="https://stooooooop.github.io/turnperch/?lang=en"><img src="docs/assets/cover.jpg" width="49%" alt="TurnPerch — Keep track of your agents"></a> <a href="https://stooooooop.github.io/turnperch/?lang=en"><img src="docs/assets/demo.svg" width="49%" alt="Review two updates in a five-session board. Four projects become three."></a>
 
 ### Try it in 30 seconds
 
