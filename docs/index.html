@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Try TurnPerch with sample Codex and Claude Code sessions. Track projects and review finished turns from your Mac menu bar or Windows tray.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Stooooooop/turnperch/main/docs/assets/cover.jpg">
+<meta property="og:title" content="TurnPerch · Interactive demo">
+<meta property="og:description" content="A project inbox for local Codex and Claude Code sessions on Mac and Windows.">
+<meta name="theme-color" content="#073e3d">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<title>TurnPerch · Interactive demo</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--green:#075e51;--ink:#123833;--gray:#516b65;--paper:#fbfdfa;--rule:#dfebe4;--amber:#ffbf64}
+body{margin:0;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit;border-radius:8px;padding:8px 10px;font-weight:600}
+button:hover{background:#e4f1e9}
+:focus-visible{outline:2px solid #00836b;outline-offset:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Static preview. The desktop app uses only the panel below. */
+.web{min-height:100vh;display:grid;place-items:center;background:#073e3d;color:#effff7;
+  background-image:radial-gradient(#86cfad20 .8px,transparent .8px);background-size:22px 22px}
+.web #layout{width:min(100%,1080px);padding:54px 44px;display:grid;gap:32px clamp(44px,7vw,96px);
+  grid-template-columns:minmax(0,1fr) minmax(418px,464px);
+  grid-template-areas:"intro panel" "try panel" "links panel";align-content:center}
+#intro{grid-area:intro;align-self:end}
+#try{grid-area:try;align-self:center}
+#links{grid-area:links;align-self:start;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+#intro h1{margin:18px 0 20px;font-size:clamp(50px,5.4vw,74px);font-weight:680;line-height:1.02;letter-spacing:-.06em}
+#intro #accent{display:block;color:var(--amber)}
+#intro p{margin:0;color:#cbe3db;font-size:17px;line-height:1.55;max-width:398px}
+#eyebrow{display:flex;align-items:center;gap:9px;color:#a1e6cd;text-transform:uppercase;letter-spacing:.09em;font:600 12px ui-monospace,monospace}
+#eyebrow:before{content:"";width:18px;height:2px;background:currentColor}
+:lang(zh) #intro h1{font-size:clamp(45px,5vw,66px);letter-spacing:-.045em;line-height:1.18}
+:lang(zh) #eyebrow{letter-spacing:.04em}
+:lang(zh) #intro p{line-height:1.7}
+#scenarios{display:flex;gap:7px;flex-wrap:wrap}
+#scenarios button{color:#d3e7de;font-size:13px;border:1px solid #628a7e;padding:10px 12px;border-radius:9px}
+#scenarios button:hover{background:#235451}
+#scenarios button[aria-pressed=true]{color:#073e3d;background:#b4efda;border-color:#b4efda}
+#tip{font-size:15px;color:#e1f7ed;line-height:1.55;min-height:3.1em;margin:14px 0 0;max-width:400px}
+#links a{color:#d6eee3;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+#links #release{display:inline-flex;align-items:center;gap:11px;border-radius:10px;padding:13px 17px;background:var(--amber);
+  text-decoration:none;color:#173832;font-size:15px}
+#links #release:after{content:"↓";font-size:18px;line-height:1}
+#links #release:hover{background:#ffcf8c}
+#links :focus-visible,#scenarios :focus-visible{outline-color:var(--amber);outline-offset:4px}
+
+/* Shared session panel. */
+main{color:var(--ink);background:var(--paper);display:flex;flex-direction:column;min-width:0}
+.web main{grid-area:panel;border-radius:22px;padding-top:3px;box-shadow:0 20px 50px #00201f5c,0 0 0 1px #ffffff14;
+  align-self:center;height:606px}
+.native{background:var(--paper)}
+.native main{height:100vh;overflow:auto}
+header,footer,.line,nav,.flex,form,#controls{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{padding:13px 16px}
+header img{width:32px;height:32px;margin-right:9px}
+strong{font-size:18px;letter-spacing:-.6px}
+#flag{margin-left:8px;color:#885116;background:#ffefd4;font-weight:650;padding:3px 6px;font-size:11px;border-radius:5px}
+#controls{gap:2px}
+#controls button{padding:7px;font-size:13px}
+#add{background:var(--green);color:white;padding:7px 11px!important}
+#add:hover,.actions button.primary:hover{background:#01453e}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);background:#0a403d;color:white;border-radius:14px;padding:13px 0;margin:0 15px}
+.stat{padding:0 12px;border-right:1px solid #ffffff30}
+.stat:last-child{border:0;color:#ffd395}
+.stat b{display:block;font-size:27px;line-height:1.1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:12px;color:#d2eae3;margin-top:4px}
+.stat:last-child span{color:#ffe0ae}
+nav{justify-content:space-between;margin:12px 15px 4px;background:#e9efea;padding:3px;border-radius:10px;gap:3px}
+nav button{flex:1;font-size:12px;color:#4a645c;padding:7px 3px;white-space:nowrap}
+nav button[aria-pressed=true]{color:#113f36;background:white;box-shadow:0 1px 3px #16382624}
+#list{overflow:auto;scrollbar-width:thin;min-height:112px;flex:1;padding:0 15px}
+article{border-bottom:1px solid var(--rule)}
+article:last-child{border-bottom:0}
+.line{gap:10px;text-align:left;padding:12px 3px;width:100%;border-radius:7px;font-weight:400}
+.web .line{padding:15px 3px}
+.line:hover,.line[aria-expanded=true]{background:#edf6f0}
+.line:after{content:"";width:6px;height:6px;border:solid #748d84;border-width:0 1.5px 1.5px 0;
+  transform:rotate(-45deg);margin:0 4px 0 0;flex-shrink:0}
+.line[aria-expanded=true]:after{transform:rotate(45deg)}
+.line:focus-visible{outline-offset:-2px}
+.sym{display:grid;place-items:center;font-size:18px;width:33px;height:33px;border-radius:11px;font-weight:600;flex-shrink:0}
+.waiting,.unread{color:#934c09;background:#ffeed2}
+.done{color:#08634f;background:#d9f1e6}
+.running{color:#225fa8;background:#e1effe}
+.quiet,.recent{color:#596664;background:#e9eeeb}
+.stopped{color:#af3338;background:#fce2df}
+.details{flex:1;min-width:0}
+.details b,.details small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.details b{font-size:15px;line-height:20px}
+.details small{color:var(--gray);font-size:12px;margin-top:2px;line-height:17px}
+.status{text-align:right}
+.status em{font-size:12px;font-style:normal;font-weight:650;background:none}
+time{display:block;color:var(--gray);font-size:11px;margin-top:4px;font-variant-numeric:tabular-nums}
+.actions{padding:7px 9px 11px 46px;color:#37574f;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.actions div{margin:0 0 6px}
+.actions button,form button{background:#deeee6;color:#005548;margin:2px 3px 0 0}
+.actions button.primary{color:white;background:var(--green)}
+.actions button.danger{color:#942826;background:#fff1ef}
+footer{border-top:1px solid var(--rule);padding:8px 11px;font-size:12px;color:var(--gray)}
+#info,#warn{margin:7px 16px 2px;font-size:12px;color:#4d645f;line-height:1.5;max-height:100px;overflow:auto;flex-shrink:0}
+#warn{color:#985511}
+#empty{color:var(--gray);text-align:center;padding:25px 16px;line-height:1.6}
+#empty button{display:block;color:var(--green);background:#deeee6;margin:14px auto}
+form{gap:6px;padding:11px 15px 0}
+input{min-width:0;flex:1;border:1px solid #b7cfc3;padding:8px;border-radius:7px}
+@media(max-width:940px){
+  .web #layout{padding:32px 26px;gap:24px 30px;grid-template-columns:minmax(0,1fr) minmax(392px,440px)}
+  #links{gap:14px}
+  #links #release{font-size:14px;padding:12px}
+}
+@media(max-width:810px){
+  .web #layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "try" "panel" "links";
+    width:min(100%,504px);padding:26px 16px 30px;gap:18px}
+  #intro h1,:lang(zh) #intro h1{margin:10px 0 7px;font-size:clamp(26px,7.2vw,36px);line-height:1.15}
+  #intro #accent{display:inline}
+  #intro p,#tip{font-size:14px;line-height:1.45;max-width:none}
+  #tip{margin:10px 0 0;min-height:0}
+  #scenarios{gap:6px}
+  #scenarios button{padding:9px 10px}
+  .web main{height:auto;min-height:390px;border-radius:17px}
+  .web #list{max-height:570px;flex:1 1 auto}
+  .web .line{padding:13px 3px}
+  #links{justify-content:center;gap:20px}
+  input{font-size:16px}
+}
+@media(max-width:435px){
+  #controls button{font-size:12px;padding:7px}
+  .stat{padding:0 9px}
+  .stat span{font-size:11px}
+  header{padding:12px}
+  .web #layout{padding:21px 10px 24px;gap:16px}
+  #intro,#try{padding:0 5px}
+}
+@media(max-width:378px){
+  #stats,nav{margin-left:9px;margin-right:9px}
+  #list{padding:0 10px}
+  .stat{padding:0 6px}
+  .stat b{font-size:24px}
+  .stat span,nav button{font-size:11px}
+  .line{gap:7px}
+  header img{width:26px;height:26px;margin-right:6px}
+  strong{font-size:16px}
+  .actions{padding-left:10px}
+  #scenarios button{font-size:12px;padding:9px 8px}
+  footer{padding:6px 5px}
+  footer button{padding:8px 6px}
+  #eyebrow{font-size:11px;letter-spacing:.04em}
+}
+@media(max-height:480px){
+  .native header{padding-top:7px;padding-bottom:7px}
+  .native #stats{padding:7px 0}
+  .native .stat b{font-size:21px}
+  .native nav{margin-top:7px}
+  .native .line{padding:8px 2px}
+  .native footer{padding:3px 7px}
+  .native #info,.native #warn{max-height:60px}
+}
+</style>
+</head>
+<body>
+<div id="layout">
+  <div id="intro" hidden>
+    <div id="eyebrow"></div>
+    <h1><span id="heading"></span><span id="accent"></span></h1>
+    <p id="description"></p>
+  </div>
+  <div id="try" hidden>
+    <div id="scenarios" role="group">
+      <button id="busy"></button>
+      <button id="edge"></button>
+      <button id="clear"></button>
+    </div>
+    <p id="tip" aria-live="polite"></p>
+  </div>
+  <main>
+    <header>
+      <div class="flex"><img src="logo.svg" alt=""><strong>TurnPerch</strong><span id="flag" hidden></span></div>
+      <div id="controls">
+        <button id="lang"></button><button id="bell" hidden></button><button id="add" aria-controls="entry"></button>
+      </div>
+    </header>
+    <section id="stats" aria-live="polite"></section>
+    <form id="entry" hidden>
+      <input required maxlength="60" id="project" autocomplete="off">
+      <button id="save"></button><button type="button" id="cancel">×</button>
+    </form>
+    <nav id="filters"></nav>
+    <div id="warn" role="alert" hidden></div><div id="info" hidden></div>
+    <section id="list"></section>
+    <footer>
+      <button id="about" aria-controls="info"></button><span id="count"></span>
+      <button id="refresh"></button><button id="quit" hidden></button>
+    </footer>
+    <div id="result" class="sr" role="status"></div>
+    <noscript>Enable JavaScript for this offline demo. 请启用 JavaScript 以使用离线示例。</noscript>
+  </main>
+  <div id="links" hidden>
+    <a id="release" href="https://github.com/Stooooooop/turnperch/releases/latest"></a>
+    <a id="github" href="https://github.com/Stooooooop/turnperch">GitHub ↗</a>
+  </div>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const bridge = window.webkit?.messageHandlers?.turnperch;
+let zh = (new URLSearchParams(location.search).get('lang') || navigator.language).startsWith('zh');
+const tr = (en, cn) => zh ? cn : en;
+const glyph = {waiting:'?',done:'✓',running:'↻',quiet:'···',recent:'◷',stopped:'!',unread:'↗'};
+const rank = {waiting:0,unread:1,done:2,stopped:3,running:4,quiet:5,recent:6};
+const words = () => ({
+  waiting:tr('Needs input','等你处理'), done:tr('Turn ended','本轮结束'),
+  running:tr('Running','运行中'), quiet:tr('Quiet','暂无动静'), recent:tr('Recent','近期活动'),
+  stopped:tr('Interrupted','已中断'), unread:tr('Check reply','查看更新')
+});
+const next = () => ({
+  waiting:tr('Answer in the original session. Marking it reviewed here only clears this reminder.','请回到原会话回答问题或审批请求。标为已读只会清除此处的提醒。'),
+  done:tr('Check the reply and test the result. The end of a turn does not guarantee success.','请检查回复并验证结果。本轮结束不代表任务验收通过。'),
+  running:tr('The agent was working at the last update. Check the original session for live progress.','上次更新时智能体仍在工作。请回到原会话查看实时进度。'),
+  quiet:tr('No signal for over 15 minutes. A long command could still be running. Check the session before restarting.','超过 15 分钟没有新信号。长命令可能还在运行，重启前请回到原会话核实。'),
+  recent:tr('Recent activity only. The current outcome is unknown.','只检测到近期活动，无法确认结果。'),
+  stopped:tr('Look for a cancellation, error or limit in the original session before you retry.','请先在原会话检查取消、错误或额度限制，再决定是否重试。'),
+  unread:tr('The desktop app marked an update or stopped reporting an active turn. Check the original chat.','桌面端标记未读或退出运行状态，请回到会话核实结果。')
+});
+const review = r => !r.seen && ['done','waiting','unread','stopped'].includes(r.state);
+const onDesk = r => !r.seen && r.state !== 'recent';
+let data, filter = 0, expanded = '', sound = false, scenario = 'busy', serial = 0;
+
+function make(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function button(text, fn, cls) {
+  const b = make('button',cls,text);
+  b.type = 'button';
+  b.onclick = fn;
+  return b;
+}
+function setText(id, text) {
+  if ($(id).textContent !== text) $(id).textContent = text;
+}
+
+// Match the native demo fixture. No local files or network requests are needed.
+const samples = {
+  busy:[
+    ['Atlas','Claude Code','Confirm migration','waiting',2],
+    ['Papertrail','Codex','Update export tests','done',4],
+    ['Atlas','Codex','Index docs','running',1],
+    ['Northwind','ChatGPT Work','Compare release notes','running',3],
+    ['Cedar','Codex','Check imports','quiet',23]
+  ],
+  edge:[
+    ['Birch','Codex','Rebuild packages','stopped',3],
+    ['Cedar','Codex','Run integration tests','quiet',23]
+  ],
+  clear:[
+    ['Atlas','Claude Code','Confirm migration','done',5,true],
+    ['Papertrail','Codex','Update export tests','done',8,true]
+  ]
+};
+function initDemo(key) {
+  scenario = key;
+  expanded = '';
+  filter = 0;
+  $('entry').hidden = $('info').hidden = true;
+  $('project').value = '';
+  $('project').setCustomValidity('');
+  $('list').scrollTop = 0;
+  const now = Date.now();
+  const rows = samples[key].map(([project,agent,label,state,age,seen=false],i) => ({
+    id:'sample'+i,project,agent,label,state,seen,at:now-age*60000
+  }));
+  data = {now,rows,warnings:[],demo:true};
+  renderDemo();
+}
+function renderDemo() {
+  const live = data.rows.filter(onDesk);
+  data.projects = new Set(live.map(r => (r.manual ? 'manual:' : 'folder:') + r.project)).size;
+  data.rows.sort((a,b) => Number(a.seen)-Number(b.seen) || rank[a.state]-rank[b.state] || b.at-a.at);
+  render();
+}
+function send(msg) {
+  if (bridge) { bridge.postMessage(msg); return; }
+  if (msg.action === 'refresh') { initDemo(scenario); return; }
+  const r = data.rows.find(x => x.id === msg.id);
+  if (msg.action === 'ack' && r) r.seen = true;
+  if (msg.action === 'set' && r?.manual) Object.assign(r,{state:msg.state,at:data.now,seen:false});
+  if (msg.action === 'remove' && r?.manual) data.rows = data.rows.filter(x => x !== r);
+  if (msg.action === 'add') {
+    data.rows.push({id:'manual'+(++serial),project:msg.project,agent:'Manual',label:'',
+      manual:true,at:data.now,state:'running',seen:false});
+  }
+  renderDemo();
+}
+function webIntro() {
+  setText('eyebrow', tr('Sample data · No files read','交互示例 · 不读取你的文件'));
+  setText('heading', tr('Which session ', '哪个会话'));
+  setText('accent', tr('needs you?', '在等你？'));
+  setText('description', tr(
+    'Track Codex and Claude Code projects from your Mac menu bar or Windows tray. Review finished turns when you’re ready.',
+    '在 Mac 菜单栏或 Windows 托盘查看 Codex 和 Claude Code 项目，随时回看已结束的会话。'));
+  setText('release', tr('Download TurnPerch','下载 TurnPerch'));
+  setText('busy', tr('In parallel','并行任务'));
+  setText('edge', tr('Quiet or stopped?','静默与中断'));
+  setText('clear', tr('All reviewed','全部已读'));
+  $('scenarios').setAttribute('aria-label',tr('Sample scenarios','示例场景'));
+  for (const key of Object.keys(samples)) $(key).setAttribute('aria-pressed',String(key === scenario));
+  const reviewed = id => data.rows.find(r => r.id === id)?.seen;
+  let tip;
+  if (scenario === 'edge') tip = tr(
+    'Birch was interrupted. Cedar has been quiet for 23 minutes, but its tests could still be running. Select a row to see what to check.',
+    'Birch 已中断。Cedar 已有 23 分钟没动静，测试仍可能在跑。点开会话，看看该如何核实。');
+  else if (scenario === 'clear') tip = tr(
+    'Both finished turns have been reviewed. Open History to see them, or use + Add to try tracking a project by hand.',
+    '两轮任务都已查看。打开「历史」回看，或点「＋ 添加」试试手动跟踪。');
+  else if (!reviewed('sample1')) tip = tr(
+    'Open Papertrail and select “Mark reviewed”. Atlas has two sessions, so it only counts as one project.',
+    '点开 Papertrail，选择「标为已读」。Atlas 有两个会话，但只算一个项目。');
+  else if (!reviewed('sample0')) tip = tr(
+    'Papertrail moved to History. Mark the Atlas question reviewed and its other session will keep Atlas on the board.',
+    'Papertrail 已移入历史。把 Atlas 的提问标为已读后，另一个 Atlas 会话仍在运行，项目数会保持不变。');
+  else tip = tr(
+    'Both updates are in History. Atlas is still running its second session. Try “Quiet or stopped?” to compare two similar cases.',
+    '两条更新都已移入历史，Atlas 的另一个会话仍在运行。试试「静默与中断」，看看两种状态有何区别。');
+  setText('tip',tip);
+}
+function showFilter(i) {
+  filter = i;
+  expanded = '';
+  $('list').scrollTop = 0;
+  render();
+}
+function age(at) {
+  const t = Math.max(0,Math.floor((data.now-at)/60000));
+  return t < 1 ? tr('now','刚刚') : t < 60 ? t+tr('m ago',' 分钟前') :
+    t < 1440 ? Math.floor(t/60)+tr('h ago',' 小时前') : Math.floor(t/1440)+tr('d ago',' 天前');
+}
+function addRow(r) {
+  const a = make('article');
+  const b = button('',() => {
+    expanded = expanded === r.id ? '' : r.id;
+    render();
+    if (expanded) $('row-'+r.id).parentElement.scrollIntoView({block:'nearest'});
+  },'line');
+  b.id = 'row-'+r.id;
+  b.setAttribute('aria-expanded',String(expanded === r.id));
+  const d = make('span','details'), st = make('span','status');
+  const meta = [r.manual ? tr('Manual','手动') : r.agent,r.label].filter(Boolean).join(' · ');
+  d.append(make('b','',r.project),make('small','',meta));
+  const status = r.seen ? tr('Reviewed','已读') : words()[r.state];
+  st.append(make('em',r.seen ? 'recent' : r.state,status),make('time','',age(r.at)));
+  const sym = make('span','sym '+r.state,glyph[r.state]);
+  sym.setAttribute('aria-hidden','true');
+  b.append(sym,d,st);
+  a.append(b);
+  if (expanded === r.id) {
+    const box = make('div','actions');
+    const details = [r.project,meta,words()[r.state],new Date(r.at).toLocaleTimeString()].join(' · ');
+    box.append(make('div','',details),make('div','',r.manual ?
+      tr('Update this entry by hand.','请手动更新这条记录。') : next()[r.state]));
+    const action = (kind,title,state,cls) => {
+      const btn = button(title,() => {
+        expanded = '';
+        const msg = {action:kind,id:r.id};
+        if (state) msg.state = state;
+        if (kind === 'ack') setText('result',r.project + tr(' moved to History.',' 已移入历史。'));
+        send(msg);
+      },cls);
+      btn.id = [kind,r.id,state || ''].join('-');
+      box.append(btn);
+    };
+    if (review(r)) action('ack',tr('Mark reviewed','标为已读'),null,'primary');
+    if (r.canOpen) action('open',tr('Open folder','打开目录'));
+    if (r.manual) {
+      for (const state of ['running','waiting','done','stopped']) {
+        if (r.state !== state) action('set',words()[state],state);
+      }
+      action('remove',tr('Remove','移除'),null,'danger');
+    }
+    a.append(box);
+  }
+  $('list').append(a);
+}
+function emptyState(hasHistory) {
+  const empty = make('div');
+  empty.id = 'empty';
+  const notices = [
+    hasHistory ? tr('No turns left to track. Reviewed turns and recent activity are in History.','暂时没有跟踪中的会话，已读和近期活动可在历史中查看。') :
+      tr('No sessions found in the last 24 hours. Start a local agent or add a project by hand.','最近 24 小时没有找到会话。请启动本地智能体，或手动添加项目。'),
+    tr('No sessions need review.','当前没有需要查看的会话。'),
+    tr('No sessions are marked as running.','当前没有标记为运行中的会话。'),
+    tr('Reviewed turns and recent activity will appear here.','已读会话和仅有近期活动的会话将显示在这里。')
+  ];
+  empty.append(make('div','',notices[filter]));
+  if (!filter && hasHistory) empty.append(button(tr('View history','查看历史'),() => showFilter(3)));
+  $('list').append(empty);
+}
+function warning(message) {
+  if (!zh) return message;
+  return message.replace('Only the newest 150 log files were scanned','仅扫描最近 150 个日志文件')
+    .replace('Cannot save local read marks','无法保存本机已读标记')
+    .replace('cannot read folder','无法读取目录')
+    .replace('file unavailable','文件不可用')
+    .replace('invalid records skipped','已跳过无效记录')
+    .replace('unreadable, incomplete or oversized log','日志不可读、不完整或过大')
+    .replace('project names unavailable','无法读取项目名称')
+    .replace('catalog unavailable or unsupported','目录不可用或格式不受支持');
+}
+function render() {
+  if (!data) return;
+  const {rows,projects} = data;
+  const live = rows.filter(onDesk), queue = rows.filter(review), running = live.filter(r => r.state === 'running');
+  const sets = [live,queue,running,rows.filter(r => !onDesk(r))];
+  const focused = document.activeElement?.id;
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  document.title = bridge ? 'TurnPerch' : tr('TurnPerch · Interactive demo','TurnPerch · 交互示例');
+  if (!bridge) webIntro();
+  $('flag').hidden = !data.demo;
+  $('bell').hidden = !bridge || data.demo;
+  setText('flag',tr('Demo','示例'));
+  setText('lang',tr('中文','EN'));
+  setText('add',tr('+ Add','＋ 添加'));
+  setText('bell',sound ? tr('Alerts on','提醒开') : tr('Alerts off','提醒关'));
+  $('bell').setAttribute('aria-pressed',String(sound));
+  $('project').placeholder = tr('Project name','手动跟踪的项目名称');
+  $('project').setAttribute('aria-label',$('project').placeholder);
+  $('cancel').setAttribute('aria-label',tr('Cancel','取消'));
+  setText('save',tr('Track','跟踪'));
+  setText('about',tr('How it works','状态说明'));
+  setText('refresh',bridge ? tr('Refresh','刷新') : tr('Reset','重置'));
+  setText('quit',tr('Quit','退出'));
+  $('about').setAttribute('aria-expanded',String(!$('info').hidden));
+  $('add').setAttribute('aria-expanded',String(!$('entry').hidden));
+  const stats = [[projects,tr('Projects','跟踪项目')],[live.length,tr('Sessions','跟踪会话')],
+    [running.length,tr('Running','运行中')],[queue.length,tr('To review','待查看')]];
+  const key = JSON.stringify(stats);
+  if ($('stats').dataset.key !== key) {
+    $('stats').dataset.key = key;
+    $('stats').replaceChildren(...stats.map(([value,title]) => {
+      const stat = make('div','stat');
+      stat.append(make('b','',value),make('span','',title));
+      return stat;
+    }));
+  }
+  setText('count',tr('Last 24h','最近 24 小时'));
+  const names = [tr('Tracking','跟踪中'),tr('Review','待查看'),tr('Running','运行中'),tr('History','历史')];
+  $('filters').setAttribute('aria-label',tr('Filter sessions','筛选会话'));
+  $('filters').replaceChildren(...names.map((name,i) => {
+    const b = button(name+' '+sets[i].length,() => showFilter(i));
+    b.id = 'filter-'+i;
+    b.setAttribute('aria-pressed',String(i === filter));
+    return b;
+  }));
+  setText('warn',data.warnings.map(warning).join(' · '));
+  $('warn').hidden = !data.warnings.length;
+  setText('info',tr(
+    'Projects count distinct folders, Work project IDs and manual names. History is excluded. Times show the last signal. Quiet means over 15 minutes without a signal. Automatic tracking covers the last 24 hours.',
+    '目录、Work 项目 ID、手动名称分别去重，不计历史。时间为距上次活动的时长。超过 15 分钟无信号标为暂无动静。自动跟踪最近 24 小时的记录。') +
+      (bridge ? '' : tr(' Switching examples or resetting clears manual entries.',' 切换或重置示例会清空手动记录。')));
+  const list = $('list'), scroll = list.scrollTop;
+  list.replaceChildren();
+  if (!sets[filter].length) emptyState(sets[3].length > 0);
+  for (const r of sets[filter]) addRow(r);
+  list.scrollTop = scroll;
+  if (focused && document.activeElement?.id !== focused) {
+    ($(focused) || $('filter-'+filter)).focus({preventScroll:true});
+  }
+}
+$('lang').onclick = () => { zh = !zh; render(); };
+$('bell').onclick = () => send({action:'alerts',enabled:!sound});
+$('add').onclick = () => {
+  $('entry').hidden = !$('entry').hidden;
+  $('add').setAttribute('aria-expanded',String(!$('entry').hidden));
+  if (!$('entry').hidden) $('project').focus();
+};
+$('cancel').onclick = () => {
+  $('entry').hidden = true;
+  $('add').setAttribute('aria-expanded','false');
+  $('add').focus();
+};
+$('project').oninput = () => $('project').setCustomValidity('');
+$('entry').onsubmit = event => {
+  event.preventDefault();
+  const project = $('project').value.replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,' ').trim();
+  if (!project) {
+    $('project').setCustomValidity(tr('Enter a project name.','请填写项目名称。'));
+    $('project').reportValidity();
+    return;
+  }
+  $('entry').hidden = true;
+  $('project').value = '';
+  filter = 0;
+  expanded = '';
+  $('list').scrollTop = 0;
+  send({action:'add',project});
+};
+$('about').onclick = () => {
+  $('info').hidden = !$('info').hidden;
+  $('about').setAttribute('aria-expanded',String(!$('info').hidden));
+};
+$('refresh').onclick = () => send({action:'refresh'});
+$('quit').onclick = () => send({action:'quit'});
+window.updateBoard = (snapshot,on) => { data = snapshot; sound = on; render(); };
+if (bridge) {
+  document.body.className = 'native';
+  $('quit').hidden = false;
+  send({action:'ready'});
+} else {
+  document.body.className = 'web';
+  for (const id of ['intro','try','links']) $(id).hidden = false;
+  for (const key of Object.keys(samples)) $(key).onclick = () => initDemo(key);
+  initDemo('busy');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    uses: ./.github/workflows/windows.yml
+  mac:
+    name: Build and check macOS arm64
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.x'
+          architecture: arm64
+          package-manager-cache: false
+      - run: npm test
+      - name: Package and verify the extracted application
+        run: |
+          test "$(uname -m)" = arm64
+          export NODE_LICENSE="$RUNNER_TEMP/Node-LICENSE.txt"
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/nodejs/node/$(node -v)/LICENSE" -o "$NODE_LICENSE"
+          grep -q 'Node.js' "$NODE_LICENSE"
+          bash mac/build.sh
+          ditto -xk dist/TurnPerch-macOS-arm64.zip "$RUNNER_TEMP/fresh copy"
+          app="$RUNNER_TEMP/fresh copy/TurnPerch.app"
+          codesign --verify --strict --deep "$app"
+          "$app/Contents/MacOS/TurnPerch" --smoke
+      - uses: actions/upload-artifact@v6
+        with:
+          name: TurnPerch-macOS-arm64
+          path: dist/TurnPerch-macOS-arm64.zip
+          if-no-files-found: error
+          compression-level: 0
+  web:
+    name: Test engine and offline sample
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.x'
+          package-manager-cache: false
+      - run: npm test
+      - run: npm run demo
+      - name: Check a clean browser copy in Chrome
+        run: |
+          mkdir dist
+          (cd docs && zip -q ../dist/TurnPerch-demo.zip index.html logo.svg)
+          unzip -q dist/TurnPerch-demo.zip -d "$RUNNER_TEMP/clean sample"
+          npm install --prefix "$RUNNER_TEMP/test" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/test/node_modules" node tests/browser.cjs "$RUNNER_TEMP/clean sample/index.html"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: TurnPerch-demo
+          path: dist/
+          if-no-files-found: error
+  release:
+    needs: [windows, mac, web]
+    if: >-
+      github.repository == 'Stooooooop/turnperch' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Release TurnPerch v')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: TurnPerch-*
+          path: packages
+          merge-multiple: true
+      - name: Publish only a complete, tested release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(node -p 'require("./package.json").version')"
+          cd packages
+          for file in TurnPerch-macOS-arm64.zip TurnPerch-windows-x64.zip TurnPerch-demo.zip TurnPerch.png TurnPerch-mobile.png; do
+            test -s "$file"
+          done
+          sha256sum *.zip *.png > SHA256SUMS.txt
+          gh release create "$tag" *.zip *.png SHA256SUMS.txt --target "$GITHUB_SHA" --title "TurnPerch $tag" --notes-file ../RELEASE.md

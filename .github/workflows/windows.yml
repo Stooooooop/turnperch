@@ -1,0 +1,37 @@
+name: Windows
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    name: Build and smoke-test Windows x64
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.x'
+          architecture: x64
+          package-manager-cache: false
+      - name: Exercise the monitor on Windows
+        run: npm test
+      - name: Compile the tray app and test the demo
+        shell: cmd
+        run: call win\build.cmd --smoke
+      - name: Package and test an extracted copy with no Node on PATH
+        shell: pwsh
+        run: ./win/package.ps1
+      - uses: actions/upload-artifact@v6
+        with:
+          name: TurnPerch-windows-x64
+          path: dist/TurnPerch-windows-x64.zip
+          if-no-files-found: error
+          compression-level: 0

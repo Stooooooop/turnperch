@@ -1,0 +1,7 @@
+dist/
+.DS_Store
+*.exe
+*.pdb
+node_modules/
+
+board.json

@@ -1,0 +1,9 @@
+{
+  "name":"turnperch",
+  "version":"0.1.0",
+  "description":"Track local agent sessions from the macOS menu bar or Windows tray",
+  "private":true,
+  "license":"MIT",
+  "engines":{"node":">=22.16"},
+  "scripts":{"test":"node --no-warnings --test tests/engine.test.cjs tests/preview.test.cjs","demo":"node src/monitor.cjs --demo","start":"node --no-warnings src/monitor.cjs --watch"}
+}
