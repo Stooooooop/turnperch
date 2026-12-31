@@ -6,6 +6,8 @@ Use Node.js 22.16+ on the 22.x line or a supported 24.x release. Run `npm test` 
 
 - `src/events.cjs` interprets individual records. Keep unknown signals conservative.
 - `src/sources.cjs` discovers local files and the optional Work catalog. Keep reads bounded and local.
+- `src/opencode.cjs` reads local SQLite status metadata. Test both schemas with synthetic data and keep database access read-only.
+- `docs/flock.js` and `docs/flock.css` draw the Mac and browser birds. `win/Wire.cs` draws their Windows counterparts. A bird must target a session ID even when rows reorder.
 - `src/monitor.cjs` computes counts, review marks and alerts. The desktop shells speak newline-delimited JSON over standard streams.
 - `docs/index.html` runs as an offline example and in the Mac web view. Check both languages, keyboard use and a 360 px viewport. Use text nodes for all project data.
 - `mac/` and `win/` contain the two desktop hosts. Include build and smoke results for the platform you changed.

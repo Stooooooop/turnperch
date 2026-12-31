@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
   <title id="title">TurnPerch sample · Review two updates</title>
-  <desc id="desc">Five sessions across four projects. After reviewing Papertrail and Atlas, three projects remain. Atlas still has a running session.</desc>
+  <desc id="desc">Six sessions across four projects. After reviewing Papertrail, three projects remain. The Atlas request stays visible until answered.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       @keyframes show { 0% {opacity:1} 33.333333%,100% {opacity:0} }
@@ -23,7 +23,7 @@
   <rect x="20" y="248" width="720" height="112" rx="18" fill="#eff9ef"/>
   <g class="f0" opacity="1">
     <rect x="593" y="43" width="39" height="9" rx="4.5" fill="#ffbe5e"/><rect x="641" y="43" width="39" height="9" rx="4.5" fill="#397068"/><rect x="689" y="43" width="39" height="9" rx="4.5" fill="#397068"/>
-    <g transform="translate(0 169)" font-size="78" font-weight="700" text-anchor="middle"><text x="107" fill="#f2fff8">4</text><text x="289" fill="#f2fff8">5</text><text x="471" fill="#f2fff8">2</text><text x="653" fill="#ffca76">2</text></g>
+    <g transform="translate(0 169)" font-size="78" font-weight="700" text-anchor="middle"><text x="107" fill="#f2fff8">4</text><text x="289" fill="#f2fff8">6</text><text x="471" fill="#f2fff8">3</text><text x="653" fill="#ffca76">2</text></g>
     <circle cx="73" cy="304" r="34" fill="#ffca76"/>
     <g fill="none" stroke="#083e3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M52 288h42v29H75l-10 9v-9H52Z M62 298h22 M62 307h14"/></g>
     <text x="126" y="297" fill="#073e3d" font-size="31" font-weight="700">Two updates to review</text>
@@ -31,7 +31,7 @@
   </g>
   <g class="f1" opacity="0">
     <rect x="593" y="43" width="39" height="9" rx="4.5" fill="#397068"/><rect x="641" y="43" width="39" height="9" rx="4.5" fill="#ffbe5e"/><rect x="689" y="43" width="39" height="9" rx="4.5" fill="#397068"/>
-    <g transform="translate(0 169)" font-size="78" font-weight="700" text-anchor="middle"><text x="107" fill="#f2fff8">3</text><text x="289" fill="#f2fff8">4</text><text x="471" fill="#f2fff8">2</text><text x="653" fill="#ffca76">1</text></g>
+    <g transform="translate(0 169)" font-size="78" font-weight="700" text-anchor="middle"><text x="107" fill="#f2fff8">3</text><text x="289" fill="#f2fff8">5</text><text x="471" fill="#f2fff8">3</text><text x="653" fill="#ffca76">1</text></g>
     <circle cx="73" cy="304" r="34" fill="#9fe6c8"/>
     <g fill="none" stroke="#083e3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M56 304l12 12 22-25"/></g>
     <text x="126" y="297" fill="#073e3d" font-size="31" font-weight="700">Papertrail marked reviewed</text>
@@ -39,10 +39,10 @@
   </g>
   <g class="f2" opacity="0">
     <rect x="593" y="43" width="39" height="9" rx="4.5" fill="#397068"/><rect x="641" y="43" width="39" height="9" rx="4.5" fill="#397068"/><rect x="689" y="43" width="39" height="9" rx="4.5" fill="#ffbe5e"/>
-    <g transform="translate(0 169)" font-size="78" font-weight="700" text-anchor="middle"><text x="107" fill="#f2fff8">3</text><text x="289" fill="#f2fff8">3</text><text x="471" fill="#f2fff8">2</text><text x="653" fill="#ffca76">0</text></g>
+    <g transform="translate(0 169)" font-size="78" font-weight="700" text-anchor="middle"><text x="107" fill="#f2fff8">3</text><text x="289" fill="#f2fff8">5</text><text x="471" fill="#f2fff8">3</text><text x="653" fill="#ffca76">1</text></g>
     <circle cx="73" cy="304" r="34" fill="#9fe6c8"/>
     <g fill="none" stroke="#083e3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M56 304l12 12 22-25"/></g>
-    <text x="126" y="297" fill="#073e3d" font-size="31" font-weight="700">Atlas marked reviewed</text>
-    <text x="126" y="334" fill="#305e56" font-size="26">Its other session is still running.</text>
+    <text x="126" y="297" fill="#073e3d" font-size="31" font-weight="700">Atlas still needs input</text>
+    <text x="126" y="334" fill="#305e56" font-size="26">Two other Codex sessions run in Atlas.</text>
   </g>
 </svg>

@@ -38,7 +38,7 @@ function fixture(t) {
     const script = path.resolve(__dirname, '../src/monitor.cjs');
     const result = spawnSync(process.execPath, ['--no-warnings', script, ...args], {
       input, encoding: 'utf8', cwd: dir, timeout: 15_000,
-      env: { ...process.env, CODEX_HOME: codex, CLAUDE_CONFIG_DIR: claude, TURNPERCH_HOME: settings }
+      env: { ...process.env,HOME:dir,USERPROFILE:dir, OPENCODE_DB: path.join(dir,'oc.db'), XDG_DATA_HOME: dir, CODEX_HOME: codex, CLAUDE_CONFIG_DIR: claude, TURNPERCH_HOME: settings }
     });
     assert.ifError(result.error);
     return result;
@@ -245,7 +245,7 @@ test('Work status 3 to NULL is unread after observed activity, even across a res
   assert.equal(poll(new Board()).rows[0].state, 'recent');
   const completed = poll(board);
   assert.equal(completed.rows[0].state, 'unread');
-  assert.deepEqual(completed.alerts, [{ state: 'unread', project: 'Example Work' }]);
+  assert.deepEqual(completed.alerts.map(({state,project})=>({state,project})), [{ state: 'unread', project: 'Example Work' }]);
   assert.equal(poll(board).alerts.length, 0);
   const restarted = new Board(state);
   assert.equal(poll(restarted).rows[0].state, 'unread');
@@ -293,7 +293,7 @@ test('only new transitions alert, acknowledgment survives restart and is scoped 
   append(event(now - 1000, 'task_complete', 'two'));
   const done = poll(board);
   assert.equal(done.rows[0].seen, false);
-  assert.deepEqual(done.alerts, [{ state: 'done', project: 'Example' }]);
+  assert.deepEqual(done.alerts.map(({state,project})=>({state,project})), [{ state: 'done', project: 'Example' }]);
   assert.deepEqual(poll(board).alerts, []);
 });
 
@@ -508,7 +508,7 @@ test('Codex keeps unanswered questions ahead of newer work until every answer ar
     arguments: JSON.stringify({ questions: [{ title: 'First?' }, { title: 'Second?' }] })
   }), item({ type: 'function_call_output', call_id: 'ask', output: '{"accepted":true}' }));
   assert.deepEqual(asked.rows.map(r => r.state), ['waiting', 'running']);
-  assert.deepEqual(asked.alerts, [{ state: 'waiting', project: 'A' }]);
+  assert.deepEqual(asked.alerts.map(({state,project})=>({state,project})), [{ state: 'waiting', project: 'A' }]);
   const partial = update(reply(0), item({ type: 'message', role: 'assistant' }));
   assert.equal(partial.rows[0].state, 'waiting');
   assert.deepEqual(partial.alerts, []);

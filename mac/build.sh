@@ -15,14 +15,19 @@ cp "$nodelicense" "$RES/Node-LICENSE.txt"
 cp "$nodepath" "$RES/node"
 cp mac/Info.plist "$APP/Contents/Info.plist"
 cp mac/TurnPerch.icns "$RES"
-cp docs/{index.html,logo.svg} "$RES/docs/"
+cp docs/{index.html,logo.svg,flock.js,flock.css,perch.html} "$RES/docs/"
 cp src/*.cjs "$RES/src/"
+# Keep Node's package search inside the bundle even when someone launches
+# an unzipped build directly from a protected Desktop or Downloads folder.
+printf '%s\n' '{"private":true,"type":"commonjs"}' > "$RES/package.json"
 cp LICENSE "$RES/TurnPerch-LICENSE.txt"
-xcrun swiftc -O -swift-version 5 -target "$(uname -m)-apple-macos14.0" mac/TurnPerch.swift -o "$APP/Contents/MacOS/TurnPerch"
+xcrun swiftc -O -swift-version 5 -target "$(uname -m)-apple-macos14.0" mac/*.swift -o "$APP/Contents/MacOS/TurnPerch"
 codesign --force --sign - "$RES/node"
 codesign --force --sign - "$APP"
 codesign --verify --strict --deep "$APP"
 "$APP/Contents/MacOS/TurnPerch" --smoke
-ditto -c -k --keepParent "$APP" "$stage/TurnPerch-macOS-$(uname -m).zip"
+# Keep executable modes and symlinks, but exclude AppleDouble sidecars.
+# Generic unzip otherwise leaves extra files inside the signed bundle.
+(cd "$stage" && /usr/bin/zip -qryX "TurnPerch-macOS-$(uname -m).zip" TurnPerch.app)
 if [ -e dist/TurnPerch.app ]; then mv dist/TurnPerch.app "$stage/previous.app"; fi
 mv "$APP" "$stage/TurnPerch-macOS-$(uname -m).zip" dist/

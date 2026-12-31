@@ -5,11 +5,12 @@
 <key>CFBundleExecutable</key><string>TurnPerch</string>
 <key>CFBundleName</key><string>TurnPerch</string>
 <key>CFBundleIconFile</key><string>TurnPerch</string>
-<key>CFBundleVersion</key><string>1</string>
-<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>9</string>
+<key>CFBundleShortVersionString</key><string>0.5.1</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleLocalizations</key><array><string>en</string><string>zh-Hans</string></array>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSAppleEventsUsageDescription</key><string>点击小鸟时，根据终端设备号选中对应标签页。不会读取终端正文或输入命令。 TurnPerch selects the matching Terminal tab by TTY when you click a bird.</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>

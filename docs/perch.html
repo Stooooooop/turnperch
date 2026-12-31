@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; script-src 'self' file: 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="flock.css">
+<style>
+body{margin:0;background:#0c393b;display:flex;align-items:center;height:100vh}
+#strip{flex:1;min-width:0;padding-left:0}
+#hide{margin:0 6px 0 -4px;color:#c9ece5;border:0;background:none;border-radius:6px;font-size:17px;padding:4px;cursor:pointer}
+#hide:hover{background:#ffffff18}
+</style></head>
+<body>
+<div class="flock" id="strip"></div>
+<button id="hide">×</button>
+<script src="flock.js"></script>
+<script>
+'use strict';
+const send=msg=>window.webkit.messageHandlers.turnperch.postMessage(msg);
+const hide=document.getElementById('hide');
+hide.onclick=()=>send({action:'birds',enabled:false});
+const draw=window.Flock.create(document.getElementById('strip'),
+  id=>send({action:'select',id}),
+  (r,rect)=>send({action:'hover',id:r?.id||'',x:rect?rect.x+rect.width/2:0}),
+  id=>send({action:'inspect',id}));
+window.roost=(rows,words,zh,cap,motion,focus)=>{
+  document.documentElement.lang=zh?'zh-CN':'en';
+  hide.title=zh?'隐藏小鸟，点菜单栏图标可重新开启':'Hide birds. Use the menu bar to show them again.';
+  draw(rows,words,zh,cap,motion,focus);
+};
+send({action:'perchReady'});
+</script></body></html>

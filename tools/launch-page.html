@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'self' data: about:; @@MEDIA@@ base-uri 'none'; form-action 'none'">
+<title>TurnPerch · 每个会话一只小鸟</title>
+<meta name="description" content="One bird per local AI session. A Mac menu bar for Codex, Claude Code, ChatGPT Work, OpenCode and Antigravity.">
+<link rel="icon" href="@@ICON@@">
+<style>
+@@FLOCKCSS@@
+:root{--pine:#0b3937;--teal:#046e5b;--line:#d3ded4;--ink:#103734;--muted:#47625b;--sun:#ffcb6e;--paper:#f7f8f1}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:25px}body{margin:0;background:var(--paper);font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}button,a{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:0}a{text-underline-offset:.25em}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e79f24;outline-offset:4px}a:hover,summary:hover{color:var(--teal)}[hidden],html:lang(en) [lang="zh-CN"],html:lang(zh) [lang="en"]{display:none!important}
+main,nav,footer{width:min(1160px,90%);margin:auto}nav,nav>div,header,.actions,.cap,.brand,.value,.links,.line,footer{display:flex;align-items:center}nav,footer,.cap,.line,header{justify-content:space-between}nav{padding:23px 0;gap:20px;border-bottom:1px solid var(--line)}nav>div,.links{gap:26px;font-size:14px;font-weight:560}nav a,.actions a{text-decoration:none}.brand{gap:10px;font-size:24px;line-height:1.1;letter-spacing:-.045em;font-weight:760}.brand img{width:39px;height:39px}#language{padding:4px 14px;border:1px solid #b8cabe;border-radius:20px;font-size:13px}
+header{gap:40px;padding:68px 0 70px}header article{flex:1;min-width:0}.kicker,.cap,.tiny,.letter,.version{font:600 12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.065em}.kicker,.letter,.version{color:var(--teal)}.kicker{display:flex;align-items:center;gap:10px}.kicker:before{content:"";width:26px;height:2px;background:var(--teal)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(45px,4.7vw,67px);line-height:1.16;letter-spacing:-.045em;margin:22px 0}h1 em{font-style:normal;color:var(--teal)}html:lang(en) h1{font-size:clamp(40px,4.55vw,66px);line-height:1.04;letter-spacing:-.055em}header p{max-width:490px;font-size:18px;color:var(--muted)}.actions{margin:27px 0 12px;gap:10px;flex-wrap:wrap}.btn{border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;font-size:15px;font-weight:650;line-height:1.45;border:1px solid #a4bcb0;transition:background .2s}.btn:hover{background:#e5efe4}.btn.main{background:var(--pine);border-color:var(--pine);color:white}.btn.main:hover{background:var(--teal)}.sub{font-size:13px;color:#516b62}
+.stage{width:51%;padding:26px 29px 28px;border-radius:29px;background:radial-gradient(ellipse at 60% 25%,#185550 0,#0a3a39 70%);color:#f5f9e9;box-shadow:0 23px 36px -27px #133c3880;position:relative}.cap{color:#b4d8c9;font-weight:500}.lumi{width:7px;height:7px;border-radius:50%;background:#f7c468;display:inline-block;margin:0 8px 2px 0}.sky{height:30px;margin:9px 0 0;background:radial-gradient(2px 2px at 12% 60%,#a2dbb7 45%,transparent 55%),radial-gradient(3px 3px at 67% 31%,#d1f0d8 45%,transparent 55%),radial-gradient(3px 3px at 36% 80%,#72baac 45%,transparent 55%),radial-gradient(2px 2px at 95% 76%,#a2dbb7 45%,transparent 55%)}
+#wire{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;isolation:isolate;padding:0;background:none;position:relative}.flock#wire:before{content:"";position:absolute;bottom:51px;height:2px;background:#82b3a9;left:-6px;right:-6px}.flock#wire button{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 0 8px;gap:1px;min-width:0;font-size:12px}.flock#wire button[aria-pressed=true]{background:#ffffff12}.flock#wire button[aria-pressed=true]:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--sun);bottom:2px}.flock#wire .bird{width:76%;height:auto;aspect-ratio:56/55;max-width:100px;transition:transform .2s}.flock#wire button:hover .bird{transform:translateY(-4px)}.flock#wire b{line-height:21px;letter-spacing:.05em;font:600 13px/21px Menlo,monospace}.flock#wire small{line-height:19px;color:#bbded3;font-size:11px}
+#result{display:flex;align-items:center;gap:13px;margin-top:22px;border-top:1px solid #42716a;padding-top:18px}#result>div{flex:1;min-width:0}.stamp{color:#ffe2a0;font-size:12px;font-weight:600}.stage h3{font-size:20px;letter-spacing:-.02em;line-height:1.4;margin:4px 0 6px}.stage p{font-size:13px;color:#c9e4d9;line-height:1.55;min-height:3.1em}.stage .tip{font-size:12px;color:#b8dbce;text-align:center;line-height:1.5;margin-top:16px}
+.section{padding:48px 0 52px;border-top:1px solid var(--line)}h2{font-size:clamp(27px,3vw,39px);letter-spacing:-.04em;line-height:1.25;margin:9px 0 24px}h3{font-size:20px;line-height:1.45;letter-spacing:-.02em}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:33px}.step{padding-right:12px}.num{color:var(--teal);background:#e1eee4;border-radius:50%;display:flex;justify-content:center;align-items:center;width:36px;height:36px;font-weight:640;font-family:Menlo,monospace;margin-bottom:13px}.step p,details p,.intro{color:var(--muted);font-size:15px}.step p{margin-top:8px}.strip{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:space-between;border-top:1px solid var(--line);padding:21px 0 0;margin-top:27px}.strip>div{flex:1;min-width:230px}.strip p{color:#36544e;font-size:14px}.strip strong{color:var(--pine)}.strip a{color:var(--teal);font-size:14px}code{font:13px/1.55 Menlo,monospace;background:#e5eee5;color:#174e46;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:1fr 1.75fr;gap:7%}.aside p{max-width:350px}.line{gap:18px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px}.line:first-child{padding-top:3px}.line:last-child{border:0}.line strong{width:31%;line-height:1.5}.line p{flex:1;color:var(--muted)}.line strong small{display:block;color:var(--teal);font-weight:500;margin-top:5px;font-size:12px}.value{gap:12px}.value .bird{width:49px;flex:none;height:48px}.value strong{font-size:17px}.stateGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px 38px}.stateGrid p{color:var(--muted);margin-top:6px;font-size:15px}.faq details{border-bottom:1px solid var(--line)}summary{display:flex;list-style:none;font-weight:600;align-items:center;justify-content:space-between;cursor:pointer;padding:17px 0;gap:15px;line-height:1.52}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;color:var(--teal);font-weight:400}details[open] summary:after{content:"−"}details p{padding-bottom:19px}details p+p{padding-top:0}.end{background:#dceee2;border-radius:25px;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px}.end h2{font-size:27px;margin:0 0 6px}.end .btn{flex:none}footer{padding:32px 0 40px;gap:10px;color:var(--muted);font-size:13px}.links{flex-wrap:wrap;gap:16px;font-size:13px}
+dialog{border:none;background:#f9fbf7;color:var(--ink);padding:0;width:min(1180px,96vw);max-width:96vw;height:min(950px,94dvh);max-height:94dvh;border-radius:18px;box-shadow:0 28px 80px #001c2077}dialog::backdrop{background:#001e22bc;backdrop-filter:blur(5px)}dialog .line{height:52px;align-items:center;padding:0 18px!important;background:var(--pine);color:#fff;font-size:13px;line-height:1.3}#exit{color:var(--sun);font-weight:630;flex:none;padding:6px}iframe{border:0;width:100%;height:calc(100% - 52px);display:block}
+@media(max-width:920px){header{gap:27px;padding:45px 0}header p{font-size:16px}header .btn{font-size:14px;padding:12px}.stage{padding:22px}.split{gap:5%;grid-template-columns:1fr 1.6fr}.stateGrid{grid-template-columns:1fr 1fr}.steps{gap:16px}.step{padding:0}nav>div{gap:15px}html:lang(en) header h1{font-size:41px}}
+@media(max-width:760px){nav{padding:16px 0}.brand{font-size:21px}.brand img{width:34px;height:34px}nav a:not(.brand){display:none}header{display:block;padding:38px 0 35px}header article{margin-bottom:30px}.stage{width:100%;padding:21px 18px 18px;border-radius:20px}.sky{height:16px}h1{margin:16px 0;font-size:clamp(38px,10.6vw,54px)}html:lang(en) header h1{font-size:clamp(39px,10vw,50px)}.section{padding:36px 0}.split,.steps{display:block}.aside p{max-width:none;margin-bottom:22px}.step{margin:25px 0}.num{float:left;margin:-3px 13px 0 0}.step p{margin:9px 0 0 49px}.stateGrid{gap:22px 16px}.value{gap:7px;align-items:center}.value strong{font-size:15px}.value .bird{width:34px;height:35px}.stateGrid p,.step p,.line{font-size:14px}.line{gap:14px}.line strong{overflow-wrap:anywhere}.end{display:block;padding:24px}.end .btn{margin-top:15px}footer{display:block}.links{margin-top:12px}.actions{gap:9px;margin-top:21px}.flock#wire:before{bottom:49px}.kicker,.cap{font-size:11px}dialog{max-width:100vw;width:100vw;height:100dvh;max-height:100dvh;border-radius:0}}
+@media(max-width:360px){.stateGrid{grid-template-columns:1fr}.stage{padding:16px 11px}.actions .btn{font-size:13px}.line{display:block}.line p{margin-top:6px}.line strong small{display:inline;margin-left:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{body{background:white}nav>div,dialog,.actions,button,.end{display:none!important}header,.section{padding:16px 0}.stage{print-color-adjust:exact;-webkit-print-color-adjust:exact}.line,details,.step,.value{break-inside:avoid}details>p{display:block!important}.split{display:block}.aside p{margin-bottom:10px}}
+</style></head>
+<body id="top">
+<nav><a class="brand" href="#top"><img alt="" src="@@ICON@@">TurnPerch</a><div><a href="#install">[[安装|Install]]</a><a href="#support">[[兼容性|Compatibility]]</a><a href="#how">[[使用|Controls]]</a><a href="#faq">[[常见问题|FAQ]]</a><button id="language">English</button></div></nav>
+<main>
+<header>
+<article><div class="kicker">MAC PREVIEW &nbsp; / &nbsp; 0.5.1</div>
+<h1>[[每个会话，<br><em>一只小鸟。</em>|One bird for<br><em>every session.</em>]]</h1>
+<p>[[同一个项目开了好几个 AI 会话，哪个还在跑，哪个在等你？在 Mac 桌面看一眼，点小鸟就能尝试回到对应会话。|Two Codex runs in one repo, a question in Claude Code. See what needs you on your Mac and click a bird to return to a matched session.]]</p>
+<div class="actions">@@ACTION@@<button class="btn @@TRYCLASS@@" data-demo>▷ &nbsp;[[试用 6 只小鸟|Try 6 birds]]</button></div>
+<div class="sub">[[Apple 芯片 · macOS 14+ · 免费 · 无需注册|Apple silicon · macOS 14+ · Free · No account]]</div>
+</article>
+<div class="stage"><div class="cap"><span><i class="lumi"></i>[[可交互示例|SAMPLE SESSIONS]]</span><span>ATLAS &nbsp; / &nbsp; 04</span></div><div class="sky"></div><div id="wire" class="flock" role="group" aria-label="Atlas"></div>
+<div id="result" aria-live="polite"><div><div id="from" class="stamp"></div><h3 id="job"></h3><p id="why"></p></div></div>
+<div class="tip">[[点上方小鸟切换任务。此页只使用虚构会话。|Select a bird to inspect its sample task. No local data is read.]]</div></div>
+</header>
+<section id="install" class="section"><div class="letter">01 &nbsp; / &nbsp; GET STARTED</div>
+<h2>[[首次打开，选好要跟踪的工具|Set up your first session]]</h2>
+<div class="steps">
+<div class="step"><span class="num">1</span><h3>[[解压并打开|Unzip and open]]</h3><p>[[解压 Mac 版 ZIP，把 <b>TurnPerch.app</b> 拖进「应用程序」再打开。菜单栏出现小鸟。已内置运行环境，无需安装 Node.js 或填写 API 密钥。|Unzip the Mac download, drag <b>TurnPerch.app</b> into Applications and open it. Look for the bird in the menu bar. Node.js is bundled. No API key is needed.]]</p></div>
+<div class="step"><span class="num">2</span><h3>[[勾选监控来源|Choose your sources]]</h3><p>[[首次启动会扫描常用位置，列出本机工具和可读的记录。保留想看的客户端、终端或 IDE，点「完成」。勾选立即生效，之后可在「监控来源」调整。|On launch, TurnPerch checks common local locations. Keep the apps, terminals and IDEs you use and click Done. Changes apply immediately. Change these choices later in Sources.]]</p></div>
+<div class="step"><span class="num">3</span><h3>[[跑两个会话试试|Start two sessions]]</h3><p>[[在同一项目的两个独立 Codex 会话里各跑一个任务。记录写入后约 5 秒看两个编号。只有近期活动的记录可能先进入「历史」。左键尝试跳转，右键看详情。|Run a task in each of two Codex sessions in the same project. Look for two codes after the next five-second scan. Activity-only entries may appear in History. Click to switch or right-click for details.]]</p></div>
+</div>
+<div class="strip"><div><p><strong>[[预览版说明|Preview build]]</strong>　[[采用本地临时签名，尚未经过 Apple 公证。只打开来源可信且校验一致的副本。系统提示恶意软件或文件损坏时请停止。|Locally signed and not notarized by Apple. Use a trusted copy and verify the checksum. Stop if macOS reports malware or damage.]] <a id="apple" href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener">[[Apple 安全指引 ↗|Apple guidance ↗]]</a></p></div><a href="#verify" id="verifyLink">[[安装包与校验值 ↓|Package &amp; checksum ↓]]</a></div></section>
+<section class="section split" id="support"><div class="aside"><div class="letter">02 &nbsp; / &nbsp; COMPATIBILITY</div><h2>[[能监测，也要能找回|Which sessions can I reopen?]]</h2><p class="intro">[[监测依赖本地记录。点击后只有能确认目标时才会尝试切换。无法定位时，面板会选中对应记录。|Monitoring depends on local records. A click tries to switch only when a target can be identified. Otherwise the board shows the matching entry.]]</p></div>
+<div>
+<div class="line"><strong>Antigravity<small>[[桌面端|Desktop]]</small></strong><p>[[按会话 ID 找到侧栏链接，切换后核对选中项。需要客户端已运行，且允许 TurnPerch 使用「辅助功能」。找不到时，显示侧栏并展开项目后重试。|Matches the session ID and checks the final selection. Leave the client running and allow Accessibility for TurnPerch. Reveal the sidebar and expand the project if needed.]]</p></div>
+<div class="line"><strong>Codex<small>[[桌面端 · 终端|Desktop · CLI]]</small></strong><p>[[桌面端使用本地会话链接。终端会话需要能唯一识别正在使用的 Apple「终端」标签页，首次可能请求「自动化」权限。|Desktop sessions open via local thread links. For the CLI, a unique Apple Terminal tab and Automation permission are required to switch.]]</p></div>
+<div class="line"><strong>ChatGPT Work<small>[[项目会话 · 实验性|Projects · Experimental]]</small></strong><p>[[依赖兼容的本地项目记录。用项目 ID 和会话 ID 交给 ChatGPT 客户端打开。若项目缺失或客户端无法加载，请回原项目按标题查找。|Uses compatible local project records. Passes both IDs to the ChatGPT app. If the project is missing or the chat cannot load, search its title in the original project.]]</p></div>
+<div class="line"><strong>Claude Code<small>[[本地记录|Local records]]</small></strong><p>[[兼容本机日志和部分桌面记录。能核实进程和设备时可定位 Apple「终端」。IDE 和其他终端通常只显示详情。|Reads compatible local logs and some desktop records. Verified processes can map to an Apple Terminal tab. IDEs and other terminals usually open details.]]</p></div>
+<div class="line"><strong>Antigravity CLI<small>[[agy · 待实机验证|agy · Experimental]]</small></strong><p>[[可识别兼容的终端记录。真实多标签跳转尚未完成验证。目标不唯一时会停止定位。可核验的 CLI 记录在关闭隐私模式时可「复制恢复命令」。命令含会话 ID，需要自己执行。|Compatible logs can be tracked. Live multi-tab switching still needs verification. Ambiguous matches stop at details. Eligible CLI entries offer a resume command outside Privacy mode. It includes the session ID. You choose whether to run it.]]</p></div>
+<div class="line"><strong>OpenCode<small>[[共享记录|Shared records]]</small></strong><p>[[读取兼容的本地数据库。无法区分来源时标为共享记录，点击查看详情。暂不支持 Cursor 自带聊天和 Gemini CLI。|Reads compatible databases, grouping ambiguous sources as shared records. Click for details. Native Cursor chat and Gemini CLI are not supported.]]</p></div>
+</div></section>
+<section class="section" id="status"><div class="letter">03 &nbsp; / &nbsp; SIGNALS</div><h2>[[看标记，决定下一步|Read the badge, decide what to do]]</h2>
+<div class="stateGrid">@@STATES@@</div></section>
+<section class="section split" id="how"><div class="aside"><div class="letter">04 &nbsp; / &nbsp; CONTROLS</div><h2>[[每天最常用的操作|Everyday controls]]</h2><p class="intro">[[给同名任务起个别名，编号仍然保留。同一场会话开两个窗口，仍只显示一只鸟。|Nicknames help distinguish similar tasks. Codes stay stable. Two windows showing the same underlying session share one bird.]]</p></div>
+<div>
+<div class="line"><strong>[[处理提醒|Handle a request]]</strong><p>[[在原工具回答或批准。「知道了」只消除当次提醒，小鸟仍在。误操作可点「恢复提醒」。通知默认关闭，首次扫描静默。|Reply or approve in the original app. Acknowledging a request silences that alert while keeping the bird. Restore it in details. Notifications start off and the first scan is silent.]]</p></div>
+<div class="line"><strong>[[已读与撤销|Undo or restore]]</strong><p>[[点「标为已读」后 10 秒内可点「撤销已读」。之后在「历史」选中记录，点「恢复跟踪」。默认限最近 24 小时内仍可读的自动记录。不会重跑任务。|Undo within 10 seconds of marking an update reviewed. Later, open History and restore tracking for records still in the last 24 hours. No task is rerun.]]</p></div>
+<div class="line"><strong>[[整理桌面|Manage birds]]</strong><p>[[拖动圆点移动浮条，每页最多 8 只。点 × 隐藏，从菜单栏「设置 → 桌面小鸟」恢复。「极简」只留新请求、中断和结果，「贴边」可收起。|Drag the grip to move the strip. Browse up to eight per page. Hide with × and restore via Settings → Birds. Focus shows only new requests, interruptions and results. Edge tucks the strip away.]]</p></div>
+<div class="line"><strong>[[筛选与手动跟踪|Filter or track by hand]]</strong><p>[[在面板点状态查看对应会话，再点一次取消筛选。点「＋ 手动」添加没有本机记录的任务，之后需要手动更新状态。|Click a status on the panel to filter the list. Click it again to clear. Use + Manual for tasks without local records and update their status yourself.]]</p></div>
+<div class="line"><strong>[[先体验一下|Try the demo]]</strong><p>[[网页示例只使用虚构数据。桌面版「设置 → 试用 6 只」期间，真实监测和已开启的提醒仍会继续，点「返回实时」退出。|The web demo uses fictional data. In the app, Settings → Try 6 birds keeps live monitoring and enabled notifications running. Choose Back to live to exit.]]</p></div>
+</div></section>
+<section class="section split" id="faq"><div class="aside"><div class="letter">05 &nbsp; / &nbsp; FAQ</div><h2>[[安装、权限与隐私|Installation &amp; privacy]]</h2><p class="intro">[[这一版面向 Apple 芯片 Mac。Intel Mac 和 Windows 不适用这个安装包。|This download is for Apple silicon Macs. It does not run on Intel Macs or Windows.]]</p></div>
+<div class="faq">@@MOVIE@@@@FAQ@@</div></section>
+<div class="end"><div><h2>[[两场 Codex，谁在跑测试？|Two Codex sessions. Which one is testing?]]</h2><p>[[比较 Atlas 里的 CX02 和 CX04，再试一次已读和撤销。|Compare CX02 and CX04 in Atlas. Then try marking a result reviewed and undoing it.]]</p></div><button class="btn main" data-demo>▷ &nbsp;[[试用 6 只小鸟|Try 6 birds]]</button></div>
+</main>
+<footer><div>TurnPerch 0.5.1 &nbsp;·&nbsp; MIT &nbsp;·&nbsp; [[独立开发的 Mac 工具|Independent Mac utility]]</div><div class="links"><a target="_blank" rel="noopener" href="https://github.com/Stooooooop/turnperch">[[公开仓库（版本可能不同）↗|Public repo (version may differ) ↗]]</a><a href="#top">[[回到顶部 ↑|Back to top ↑]]</a></div></footer>
+<dialog id="demo" aria-labelledby="sampleLabel"><div class="line"><strong style="width:auto" id="sampleLabel">[[交互示例 · 仅使用虚构数据|Interactive demo · Fictional data only]]</strong><button id="exit">[[关闭|Close]] ×</button></div><iframe id="sample" title="TurnPerch demo" sandbox="allow-scripts"></iframe></dialog>
+<script>@@FLOCKJS@@</script>
+<script>
+const $=id=>document.getElementById(id);
+let en=new URLSearchParams(location.search).get('lang')==='en'@@AUTO@@;
+const data=[
+ ['CX02','Codex','running','终端','CLI','建立文档索引','Index the docs','和 CX04 同在 Atlas，正在索引文档。','Running in Atlas alongside CX04. This one is indexing docs.'],
+ ['CX04','Codex','running','桌面端','Desktop','运行账单测试','Run billing tests','同一个项目，另一个会话。它负责测试账单功能。','Same project, different session. This one is running the billing tests.'],
+ ['CL01','Claude Code','waiting','终端','CLI','确认数据库迁移','Confirm migration','有个问题在等你。回原会话答复，点「知道了」只会消除提醒。','A question needs you. Reply in the original session. Acknowledging only silences the reminder.'],
+ ['AG01','Antigravity','done','桌面端','Desktop','检查导出结果','Check the export','本轮已结束。先回原会话检查结果，再标为已读。','This turn has ended. Check the output before marking it reviewed.']
+];
+let picked=2;
+function pick(k){picked=k;render()}
+function render(){
+ document.documentElement.lang=en?'en':'zh-CN';document.title=en?'TurnPerch · One bird for every session':'TurnPerch · 每个会话一只小鸟';
+ $('apple').href='https://support.apple.com/'+(en?'en-us':'zh-cn')+'/102445';
+ $('language').textContent=en?'中文':'English';
+ data.forEach(([code,agent,state,cn,eng,job,task,why,next],i)=>{
+ let b=$('wire').children[i];
+ if(!b){b=document.createElement('button');b.innerHTML='<span></span><b></b><small></small>';b.onclick=()=>pick(i);$('wire').append(b)}
+ Flock.paint(b.firstElementChild,{code,agent,state});b.setAttribute('aria-pressed',i===picked);b.querySelector('b').textContent=code;b.querySelector('small').textContent=en?eng:cn;
+ b.setAttribute('aria-label',[code,agent,en?eng:cn,en?task:job].join(' · '));
+ if(i===picked){$('from').textContent=[code,agent,en?eng:cn].join('  /  ');$('job').textContent=en?task:job;$('why').textContent=en?next:why}
+ });
+}
+document.querySelectorAll('[data-state]').forEach((el,i)=>Flock.paint(el,{code:'AB0'+i,state:el.dataset.state,agent:['Claude Code','Codex','Antigravity','OpenCode','ChatGPT Work','Manual'][i]}));
+$('language').onclick=()=>{en=!en;render()};render();
+const html=@@DEMO@@;
+document.querySelectorAll('[data-demo]').forEach(btn=>btn.onclick=()=>{$('sample').srcdoc=html.replace('let zh = DEMO_LANGUAGE;',en?'let zh = false;':'let zh = true;');$('demo').showModal()});
+$('exit').onclick=()=>$('demo').close();
+$('demo').onclose=()=>{$('sample').removeAttribute('srcdoc')};
+$('verifyLink').onclick=()=>{$('verify').open=true};
+if(location.hash==='#verify')$('verify').open=true;
+if(new URLSearchParams(location.search).get('demo')==='1')document.querySelectorAll('[data-demo]')[0].click();
+</script>
+</body></html>

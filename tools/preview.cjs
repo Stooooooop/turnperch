@@ -30,14 +30,15 @@ function review(project, state, detail) {
   assert.ok(target, 'Missing sample session for ' + project);
   board.action({action:'ack', id:target.id});
   snapshot = board.render(source, now);
-  assert.ok(snapshot.rows.find(r => r.id === target.id).seen);
-  capture(project + ' marked reviewed', detail);
+  const updated=snapshot.rows.find(r => r.id === target.id);
+  assert.ok(state==='waiting' ? updated.noted && !updated.seen : updated.seen);
+  capture(project + (state==='waiting' ? ' still needs input' : ' marked reviewed'), detail);
 }
 
 capture('Two updates to review', 'Papertrail’s turn ended. Atlas needs input.');
 review('Papertrail', 'done', 'The Atlas question is still waiting.');
-review('Atlas', 'waiting', 'Its other session is still running.');
-assert.deepEqual(frames.map(f => f.counts), [[4,5,2,2], [3,4,2,1], [3,3,2,0]]);
+review('Atlas', 'waiting', 'Two other Codex sessions run in Atlas.');
+assert.deepEqual(frames.map(f => f.counts), [[4,6,3,2], [3,5,3,1], [3,5,3,1]]);
 
 const logo = readFileSync(resolve(__dirname, '../docs/logo.svg'), 'utf8')
   .match(/<svg[^>]*>([\s\S]+)<\/svg>/)[1].trim();
@@ -64,7 +65,7 @@ const labels = headings.map((name, j) =>
   `<text y="213" x="${positions[j]}" fill="${j === 3 ? '#ffe0ab' : '#c0e8dc'}">${name}</text>`);
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
   <title id="title">TurnPerch sample · Review two updates</title>
-  <desc id="desc">Five sessions across four projects. After reviewing Papertrail and Atlas, three projects remain. Atlas still has a running session.</desc>
+  <desc id="desc">Six sessions across four projects. After reviewing Papertrail, three projects remain. The Atlas request stays visible until answered.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       @keyframes show { 0% {opacity:1} 33.333333%,100% {opacity:0} }

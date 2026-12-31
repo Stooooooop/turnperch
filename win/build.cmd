@@ -9,7 +9,7 @@ if not exist "%CSC%" (
 )
 set "ICON="
 if exist win\TurnPerch.ico set "ICON=/win32icon:win\TurnPerch.ico"
-"%CSC%" /nologo /codepage:65001 /optimize+ /target:winexe /platform:anycpu /out:TurnPerch.exe %ICON% /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll win\TurnPerch.cs
+"%CSC%" /nologo /codepage:65001 /optimize+ /target:winexe /platform:anycpu /out:TurnPerch.exe %ICON% /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll win\TurnPerch.cs win\Wire.cs win\Sources.cs
 if errorlevel 1 goto :failed
 if /i "%~1"=="--smoke" (
   start "" /wait "%CD%\TurnPerch.exe" --smoke

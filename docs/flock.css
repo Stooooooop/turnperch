@@ -1,0 +1,58 @@
+.flock{position:relative;display:flex;align-items:center;padding:4px 9px 5px;background:#0c393b;color:#e6fcf1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;user-select:none;-webkit-user-select:none}
+.flock button{cursor:pointer;border:none;background:none;margin:0;padding:0;border-radius:10px;color:inherit}
+.flock button:hover,.flock .picked{background:#ffffff18}
+.flock button:focus-visible{outline:2px solid #fdbc68;outline-offset:-2px}
+.flock [hidden]{display:none!important}
+.wire{flex:1;display:flex;justify-content:space-around;position:relative;min-width:0}
+.wire:before{content:'';position:absolute;top:50px;left:0;right:0;height:2px;border-radius:2px;background:#7ebcb4}
+.flock .roost{flex:1;max-width:70px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;position:relative}
+.flock .named .roost{max-width:94px;justify-content:flex-start}
+.bird-label{max-width:calc(100% - 4px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;line-height:17px;font-weight:550}
+.named .roost small{color:#abd5cf}
+.bird,.bird svg{display:block}
+.bird svg{width:100%;height:100%;overflow:visible}
+.flock .departing{position:absolute;pointer-events:none}
+.roost .bird{width:54px;max-width:100%;height:55px;transition:transform .16s}
+.roost small,.session-icon small{line-height:16px;font-size:10px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em;font-weight:650}
+.roost:hover .bird{transform:translateY(-3px)}
+.flight{display:grid;grid-template-columns:22px 22px;margin-left:6px;gap:2px 0;align-items:center;text-align:center}
+.flight button{font-size:21px;line-height:25px}
+.flight button:disabled{opacity:.28}
+.flight span{grid-area:2 / 1 / auto / 3;font-size:10px}
+@keyframes land{from{opacity:0;transform:translate(-4px,-7px)}75%{opacity:1;transform:translateY(1px)}to{transform:none}}
+@keyframes peck{0%,57%,84%,100%{transform:none}64%,76%{transform:rotate(33deg)}70%{transform:rotate(7deg)}}
+@keyframes seed{0%,61%,83%,100%{opacity:1}65%,79%{opacity:0}}
+@keyframes wag{0%,100%{transform:none}45%{transform:rotate(-9deg)}}
+@keyframes nod{0%,100%,58%{transform:none}70%,79%{transform:rotate(-7deg)}}
+@keyframes sleep{0%,100%{transform:none}50%{transform:scaleY(.95)}}
+@keyframes blink{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes cheer{0%,100%{transform:none}24%,67%{transform:rotate(47deg)}44%{transform:rotate(12deg)}}
+@keyframes hop{0%,100%{transform:none}45%{transform:translateY(-5px)}}
+@keyframes ruffle{0%,100%{transform:none}25%,68%{transform:rotate(-7deg)}46%{transform:rotate(6deg)}}
+@keyframes signal{0%,57%,100%{transform:none}70%,78%{transform:translateY(-2px)}}
+@keyframes flag-wave{0%,56%,100%{transform:none}68%{transform:rotate(-12deg)}80%{transform:rotate(5deg)}}
+.bird .eye{transform-origin:34px 25px}
+.bird .wing{transform-origin:29px 32px}
+.bird .lean{transform-origin:26px 47px}
+.bird .flag{transform-origin:39px 21px}
+.bird.is-stopped .wing{transform:rotate(17deg)}
+.bird.style-1{--offset:-1.1s}
+.bird.style-2{--offset:-2.1s}
+@media(prefers-reduced-motion:no-preference){
+  .flock:not(.still) .arriving .bird{animation:land .25s ease-out}
+  .flock:not(.still) .eye{animation:blink 4.5s var(--offset,0s) infinite}
+  .flock:not(.still) .is-running:not(.stale) .lean{animation:peck 4.2s var(--offset,0s) infinite}
+  .flock:not(.still) .is-running:not(.stale) .seed{animation:seed 4.2s var(--offset,0s) infinite}
+  .flock:not(.still) .is-running:not(.stale) .wing{animation:wag 1.6s var(--offset,0s) infinite}
+  .flock:not(.still) .is-waiting:not(.noted,.stale) .lean{animation:nod 3s var(--offset,0s) infinite}
+  .flock:not(.still) .is-waiting:not(.noted,.stale) .mark,.flock:not(.still) .is-unread .mark{animation:signal 3s var(--offset,0s) infinite}
+  .flock:not(.still) .is-waiting:not(.noted,.stale) .flag{animation-name:flag-wave}
+  .flock:not(.still) .is-quiet .lean,.flock:not(.still) .is-recent .lean{animation:sleep 3.5s var(--offset,0s) infinite}
+  .flock:not(.still) .changed .is-done .wing{animation:cheer .58s}
+  .flock:not(.still) .changed .is-done .hop{animation:hop .44s}
+  .flock:not(.still) .changed .is-stopped .lean{animation:ruffle .42s}
+}
+.still .departing{display:none}
+.still .roost .bird{transition:none}
+.still .roost:hover .bird{transform:none}
+@media(prefers-reduced-motion: reduce){.flock .departing{display:none}.roost .bird{transition:none}.roost:hover .bird{transform:none}}
