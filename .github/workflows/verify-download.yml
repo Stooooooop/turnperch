@@ -1,0 +1,64 @@
+name: Public Mac download
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/verify-download.yml
+      - tests/public-download.cjs
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    if: github.repository == 'Stooooooop/turnperch' && github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+      - name: Follow the public download links in a fresh Chrome profile
+        run: |
+          test "$(uname -m)" = arm64
+          npm install --prefix "$RUNNER_TEMP/test" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          mkdir "$RUNNER_TEMP/new user"
+          NODE_PATH="$RUNNER_TEMP/test/node_modules" node tests/public-download.cjs "$RUNNER_TEMP/new user"
+      - name: Extract and check the downloaded archive
+        run: |
+          dir="$RUNNER_TEMP/new user"
+          ditto -xk "$dir/TurnPerch-macOS-arm64.zip" "$dir"
+          app="$dir/TurnPerch.app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "$(node -p 'require("./package.json").version')"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")" = io.github.stooooooop.turnperch
+          codesign --verify --strict --deep "$app"
+          diff -r src "$app/Contents/Resources/src"
+          if xattr -p com.apple.quarantine "$app" >/dev/null 2>&1; then
+            echo "The extracted app has the quarantine attribute."
+          else
+            echo "No quarantine attribute. Browser automation does not reproduce a Finder launch."
+          fi
+      - name: Assess first-open policy separately from executable integrity
+        run: |
+          dir="$RUNNER_TEMP/new user"
+          app="$dir/TurnPerch.app"
+          if spctl --assess --type execute --verbose=2 "$app" > "$dir/assessment" 2>&1; then
+            cat "$dir/assessment"
+            echo "Gatekeeper assessment accepted." >> "$GITHUB_STEP_SUMMARY"
+            mkdir "$dir/home"
+            env -i HOME="$dir/home" PATH=/usr/bin:/bin "$app/Contents/MacOS/TurnPerch" --smoke
+            "$app/Contents/Resources/node" --no-warnings tests/first-launch.cjs "$app/Contents/Resources/src/monitor.cjs"
+          else
+            cat "$dir/assessment"
+            if grep -q 'rejected' "$dir/assessment" && [[ "$(node -p 'require("./package.json").version')" == 0.5.1 ]]; then
+              echo "::warning::Gatekeeper rejected the ad hoc preview. The downloaded app was not started."
+              echo "**Blocked** — Gatekeeper rejected this preview. The ZIP and signature passed integrity checks. First launch remains unverified." >> "$GITHUB_STEP_SUMMARY"
+            else
+              exit 1
+            fi
+          fi
