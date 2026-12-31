@@ -46,6 +46,7 @@ async function run() {
     assert.equal(await page.locator('#list img[src="x"]').count(), 0);
     await fits();
     assert.deepEqual(errors, []);
+    await require('./try-browser.cjs')(browser);
     console.log('Offline Chrome sample passed in both languages at 1160 and 360 pixels.');
   } finally { await browser.close(); }
 }
